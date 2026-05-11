@@ -36,6 +36,7 @@ from .vert_Tp import (
     Modified_Guillot,
     Line,
     MandS,
+    Gradient,
     picket_fence,
 )
 from .vert_alt import (
@@ -95,6 +96,7 @@ VERT_TP: dict[str, Callable] = {
     "line":              Line,
     "picket_fence":      picket_fence,
     "mands":             MandS,
+    "gradient":          Gradient,
     # aliases
     "constant":          isothermal,         # alias
     "guillot_modified":  Modified_Guillot,   # alias

@@ -10,6 +10,7 @@ from typing import Dict, Tuple
 import jax
 import jax.numpy as jnp
 import jax.scipy as jsp
+import cinx
 
 from .data_constants import bar
 
@@ -586,6 +587,61 @@ def picket_fence(p_lev: jnp.ndarray, params: Dict[str, jnp.ndarray]) -> Tuple[jn
     T_lev = (3.0 * T_int**4 / 4.0) * (tau_ir + A_pf + B_pf * jnp.exp(-tau_ir / tau_lim)) \
         + (3.0 * T_eq**4 / 4.0) * 4.0*f * (C_pf + D_pf * jnp.exp(-tau_ir / tau_lim) + E_pf * jnp.exp(-gv * tau_ir))
     T_lev = T_lev**0.25
+
+    T_lay = 0.5 * (T_lev[:-1] + T_lev[1:])
+    return T_lev, T_lay
+
+def Gradient(p_lev: jnp.ndarray, params: Dict[str, jnp.ndarray]) -> Tuple[jnp.ndarray, jnp.ndarray]:
+    """Generate a dTdP Z. Zhang (2023) parameteric temperature profile.
+
+    This profile allows for the flexibility of a spline profile with the potential to add constraints from RCE models.
+
+    Parameters
+    ----------
+    p_lev : `~jax.numpy.ndarray`, shape (nlev,)
+        Pressure at atmospheric levels.
+    params : dict[str, `~jax.numpy.ndarray`]
+        Parameter dictionary containing:
+
+        - `T_ref` : float
+            Reference temperature at in Kelvin.
+        - `n_p_layers` : int
+            Number of pressure layers.
+        - `dTdP_i` : float
+            Gradient of the pressure temperature of a given layer, for i in n layers.
+
+    Returns
+    -------
+    T_lev : `~jax.numpy.ndarray`, shape (nlev,)
+        Temperature at levels in Kelvin.
+    T_lay : `~jax.numpy.ndarray`, shape (nlev-1,)
+        Temperature at layer midpoints in Kelvin.
+    """
+    # Parameter values are already JAX arrays, no need to wrap
+    T_bottom = params["T_bottom"]
+    n_layers = params["n_p_layers"]
+    
+    layer_pt_slopes = jnp.zeros(n_layers)
+    for index in range(1, n_layers):
+        layer_pt_slopes = layer_pt_slopes.at[n_layers-index].add(params[f'dTdP_{index}'])
+
+    top_of_atmosphere_pressure = p_lev[0]
+    bottom_of_atmosphere_pressure = p_lev[-1]
+    layer_pressures = jnp.linspace(top_of_atmosphere_pressure,
+                                  bottom_of_atmosphere_pressure,
+                                  int(n_layers))
+    
+    pt_slopes = cinx.interp(p_lev, layer_pressures, layer_pt_slopes)
+
+    T_lev = jnp.zeros_like(p_lev)
+    T_lev = T_lev.at[-1].add(T_bottom)
+
+    for index in range(1, len(p_lev)):
+        T_lev = T_lev.at[-1 - index].add(jnp.exp(
+            jnp.log(T_lev[-index]) - pt_slopes[-index]
+            * (jnp.log(p_lev[-index]) - jnp.log(p_lev[-1 - index]))
+        ))
+
 
     T_lay = 0.5 * (T_lev[:-1] + T_lev[1:])
     return T_lev, T_lay
