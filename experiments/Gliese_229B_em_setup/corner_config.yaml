@@ -5,13 +5,30 @@ f_p: {label: "$R_{\\rm bd}$  [$R_{\\mathrm{Jup}}$]", order: 1}
 M_p: {label: "$M_{\\rm bd}$ [$M_{\\mathrm{Jup}}$]", order: 2}
 T_ratio: {label: "$T_{\\mathrm{ratio}}$ [K]", order: 3}
 T_int: {label: "$T_{\\mathrm{int}}$ [K]", order: 4}
-log_10_tau_ref: {label: "$\\log_{10} {\\tau_\\mathrm{ref}}$", order: 5}
+log_10_k_ir: {label: "$\\log_{10} {\\kappa_\\mathrm{IR}}$", order: 5}
 log_10_p_t: {label: "$\\log_{10} {p_\\mathrm{t}}$", order: 6}
 beta: {label: "$\\beta$", order: 7}
-log_10_f_H2O: {label: "$\\log_{10} {\\mathrm{H_2O}}$", order: 8}
-log_10_f_CO: {label: "$\\log_{10} {\\mathrm{CO}}$", order: 9}
-log_10_f_CH4: {label: "$\\log_{10} {\\mathrm{CH_4}}$", order: 10}
-log_10_f_NH3: {label: "$\\log_{10} {\\mathrm{NH_3}}$", order: 11}
-log_10_f_Na: {label: "$\\log_{10} {\\mathrm{Na}}$", order: 12}
-log_10_f_K: {label: "$\\log_{10} {\\mathrm{K}}$", order: 13}
+
+M_to_H: {label: "m/h", order: 8}
+C_to_O: {label: "c/o", order: 9}
+log_10_Kzz: {label: "logkzz", order: 10}
+log_10_q_c: {label: "q_c", order: 11}
+log_10_p_base: {label: "logP_base", order: 12}
+log_10_cld_r: {label: "r_cld", order: 13}
+log_10_alpha_cld: {label: "$\\alpha_c$", order: 14}
+
+cld_rho: {label: "$\\rho_c$", order: 15}
+cld_Q0: {label: "Q0", order: 16}
+cld_Q1: {label: "Q1", order: 17}
+cld_a: {label: "a_c", order: 18}
+cld_sigma: {label: "$\\sigma$", order: 19}
+f_cloud: {label: "f_c", order: 20}
+
+
+# log_10_f_H2O: {label: "$\\log_{10} {\\mathrm{H_2O}}$", order: 8}
+# log_10_f_CO: {label: "$\\log_{10} {\\mathrm{CO}}$", order: 9}
+# log_10_f_CH4: {label: "$\\log_{10} {\\mathrm{CH_4}}$", order: 10}
+# log_10_f_NH3: {label: "$\\log_{10} {\\mathrm{NH_3}}$", order: 11}
+# log_10_f_Na: {label: "$\\log_{10} {\\mathrm{Na}}$", order: 12}
+# log_10_f_K: {label: "$\\log_{10} {\\mathrm{K}}$", order: 13}
 #c: {label: "$c$", order: 14}

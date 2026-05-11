@@ -14,14 +14,14 @@ physics:
   vert_alt: hypsometric_variable_g_pref
   vert_chem: quench_approx #constant_vmr
   vert_mu: dynamic
-  vert_cloud: None
+  vert_cloud: exponential_decay_profile
 
   opac_line: os
   opac_ray: os
   opac_cia: os
   opac_cloud: None
   opac_special: None
-  cloud_dist: mono
+  cloud_dist: log_normal
 
   rt_scheme: emission_1d   # transit_1d | transit_1_5d | emission_1d
   emission_mode: brown_dwarf
@@ -31,27 +31,27 @@ physics:
 
 opac:
 
-  wl_master: ../../opac_data/os/wl_R10000.txt
+  wl_master: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/wl_R10000.txt
   full_grid: False
   ck: False
   ck_mix: RORR
 
   line:
-    - {species: H2O, path: ../../opac_data/os/H2O_R10000.zarr.zip}
-    - {species: CO, path: ../../opac_data/os/CO_R10000.zarr.zip}
-    - {species: CO2, path: ../../opac_data/os/CO2_R10000.zarr.zip}
-    - {species: CH4, path: ../../opac_data/os/CH4_R10000.zarr.zip}
-    - {species: NH3, path: ../../opac_data/os/NH3_R10000.zarr.zip}
-    - {species: HCN, path: ../../opac_data/os/HCN_R10000.zarr.zip}
-    - {species: Na, path: ../../opac_data/os/Na_R10000.zarr.zip}
-    - {species: K, path: ../../opac_data/os/K_R10000.zarr.zip}
+    - {species: H2O, path: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/H2O_R10000.zarr.zip}
+    - {species: CO, path: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/CO_R10000.zarr.zip}
+    - {species: CO2, path: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/CO2_R10000.zarr.zip}
+    - {species: CH4, path: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/CH4_R10000.zarr.zip}
+    - {species: NH3, path: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/NH3_R10000.zarr.zip}
+    - {species: HCN, path: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/HCN_R10000.zarr.zip}
+    - {species: Na, path: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/Na_R10000.zarr.zip}
+    - {species: K, path: /home/wbalmer/data/Exo_Skryer_data/OS_R10000/K_R10000.zarr.zip}
 
   ray:
     - {species: H2}
     - {species: He}
   cia:
-    - {species: H2-H2, path: ../../opac_data/cia/H2-H2_2011.zarr.zip}
-    - {species: H2-He, path: ../../opac_data/cia/H2-He_2011.zarr.zip}
+    - {species: H2-H2, path: /home/wbalmer/data/Exo_Skryer_data/CIA/H2-H2_2011.zarr.zip}
+    - {species: H2-He, path: /home/wbalmer/data/Exo_Skryer_data/CIA/H2-He_2011.zarr.zip}
   special: None
   cloud: None
 
@@ -80,6 +80,19 @@ params:
   - {name: C_to_O,      dist: uniform, low: 0.1,   high: 2.0,  transform: logit, init: 0.55}
   - {name: log_10_Kzz,  dist: uniform, low: 4.0,   high: 12.0, transform: logit, init: 8.0}
 
+  # Cloud parameters
+  - {name: log_10_q_c,       dist: uniform, low: -12, high:  0, transform: logit, init: 0}   # cloud mass mixing ratio [log10]
+  - {name: log_10_p_base,    dist: uniform, low:  -8, high:  3, transform: logit, init: 0}   # cloud base pressure [log10 bar]
+  - {name: log_10_cld_r,     dist: uniform, low:  -3, high:  2, transform: logit, init: 0}   # particle radius [log10 micron]
+  - {name: log_10_alpha_cld, dist: uniform, low:  -2, high:  2, transform: logit, init: 0}   # cloud scale height factor [log10]
+
+  - {name: cld_rho,   dist: delta,   value: 1.0,  transform: identity, init: 1.0  }   # particle density [g/cm^3]
+  - {name: cld_Q0,    dist: uniform, low: 1.0, high: 65.0, transform: logit, init: 20.0}
+  - {name: cld_Q1,    dist: delta,   value: 1.0,  transform: identity, init: 1.0  }
+  - {name: cld_a,     dist: uniform, low: 3.0, high:  5.0, transform: logit, init: 4.0}
+  - {name: cld_sigma, dist: uniform,   low: 1.05, high: 3.0,  transform: logit, init: 1.5  }
+  - {name: f_cloud,   dist: uniform, low: 0.001, high: 0.999, transform: logit, init: 0.5}  # cloud fraction
+
   #- { name: log_10_f_H2O, dist: uniform, low: -12,   high: -2,  transform: logit, init: -3}
   #- { name: log_10_f_CO, dist: uniform, low: -12,   high: -2,  transform: logit, init: -5}
   #- { name: log_10_f_CH4, dist: uniform, low: -12,   high: -2,  transform: logit, init: -3}
@@ -91,7 +104,7 @@ params:
 # FastChem 5D Grid (CE backend for quench_approx)
 # ----------------------------------------------------------------------------------
 fastchem_grid_jax:
-  grid_path: ../../FastChem/fastchem_grid_5d_log10.npz
+  grid_path: /home/wbalmer/data/Exo_Skryer_data/CE_grids/fastchem_grid_5d_log10.npz
   solver:
     mode: vmap   # vmap | scan
   bounds:
@@ -103,6 +116,7 @@ fastchem_grid_jax:
 # ----------------------------------------------------------------------------------
 quench_approx:
   quench_species:
+    - H2O
     - CO
     - CO2
     - CH4
@@ -111,7 +125,7 @@ quench_approx:
 
 sampling:
 
-  engine: dynesty
+  engine: pymultinest
 
   nuts:
     backend: numpyro
@@ -194,12 +208,12 @@ sampling:
     mode_tolerance: -1.0e99          # Mode separation tolerance
     seed: -1                         # Random seed (-1 = random, >=0 for reproducibility)
     verbose: true                    # Print progress
-    resume: false                     # Resume from previous run if interrupted
+    resume: true                     # Resume from previous run if interrupted
     importance_nested_sampling: false # Use importance nested sampling
     multimodal: true                 # Enable multimodal mode detection
     const_efficiency_mode: false     # Constant efficiency mode
 
 runtime:
-  platform: gpu           # cpu | gpu | cuda | metal
+  platform: cuda           # cpu | gpu | cuda | metal
   cuda_visible_devices: 0  # or "0,1"
   threads: 1

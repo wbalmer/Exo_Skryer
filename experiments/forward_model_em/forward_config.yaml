@@ -9,7 +9,7 @@ physics:
 
   nlay: 99
 
-  vert_Tp: Modified_Milne
+  vert_Tp: gradient
   vert_alt: hypsometric_variable_g_pref
   vert_chem: constant_vmr
   vert_mu: dynamic
@@ -30,24 +30,24 @@ physics:
 
 opac:
 
-  wl_master: ../../opac_data/ck/wl_ck_R250.txt
+  wl_master: /home/wbalmer/data/Exo_Skryer_data/CK_R250/wl_ck_R250.txt
   full_grid: True
   ck: True
   ck_mix: RORR
 
   line:
-    - {species: H2O, path: ../../opac_data/ck/H2O_ck_R250.zarr.zip}
-    - {species: CO, path: ../../opac_data/ck/CO_ck_R250.zarr.zip}
-    - {species: CH4, path: ../../opac_data/ck/CH4_ck_R250.zarr.zip}
-    - {species: NH3, path: ../../opac_data/ck/NH3_ck_R250.zarr.zip}
-    - {species: Na, path: ../../opac_data/ck/Na_ck_R250.zarr.zip}
-    - {species: K, path: ../../opac_data/ck/K_ck_R250.zarr.zip}
+    - {species: H2O, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/H2O_ck_R250.zarr.zip}
+    - {species: CO, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/CO_ck_R250.zarr.zip}
+    - {species: CH4, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/CH4_ck_R250.zarr.zip}
+    - {species: NH3, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/NH3_ck_R250.zarr.zip}
+    - {species: Na, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/Na_ck_R250.zarr.zip}
+    - {species: K, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/K_ck_R250.zarr.zip}
   ray:
     - {species: H2}
     - {species: He}
   cia:
-    - {species: H2-H2, path: ../../opac_data/cia/H2-H2_2011.zarr.zip}
-    - {species: H2-He, path: ../../opac_data/cia/H2-He_2011.zarr.zip}
+    - {species: H2-H2, path: /home/wbalmer/data/Exo_Skryer_data/CIA/H2-H2_2011.zarr.zip}
+    - {species: H2-He, path: /home/wbalmer/data/Exo_Skryer_data/CIA/H2-He_2011.zarr.zip}
   special: None
   cloud: None
 
@@ -67,11 +67,20 @@ params:
   - { name: M_p,  dist: delta, value: 30.0,   transform: identity, init: 30.0 }
 
   # Modified Milne T-P profile parameters
-  - { name: T_ratio,      dist: delta, value: 0.5,    transform: identity, init: 0.5 }
-  - { name: T_int,        dist: delta, value: 1000.0, transform: identity, init: 1000.0 }
-  - { name: log_10_k_ir,  dist: delta, value: -1.0,   transform: identity, init: -1.0 }
-  - { name: log_10_p_t,   dist: delta, value: 0.0,    transform: identity, init: 0.0 }
-  - { name: beta,         dist: delta, value: 0.5,    transform: identity, init: 0.5 }
+  # - { name: T_ratio,      dist: delta, value: 0.5,    transform: identity, init: 0.5 }
+  # - { name: T_int,        dist: delta, value: 1000.0, transform: identity, init: 1000.0 }
+  # - { name: log_10_k_ir,  dist: delta, value: -1.0,   transform: identity, init: -1.0 }
+  # - { name: log_10_p_t,   dist: delta, value: 0.0,    transform: identity, init: 0.0 }
+  # - { name: beta,         dist: delta, value: 0.5,    transform: identity, init: 0.5 }
+  # {'dTdP_6':0.08,'dTdP_5':0.16,'dTdP_4':0.21,'dTdP_3':0.18,'dTdP_2':0.15,'dTdP_1':0.20,'T_bottom':7500, 'n_p_layers':6}
+  - { name: T_bottom, dist: delta, value: 7500., transform: identity, init: 7500.}
+  - { name: n_p_layers, dist: delta, value: 6, transform: identity, init: 6}
+  - { name: dTdP_6, dist: delta, value: 0.08, transform: identity, init: 0.08}
+  - { name: dTdP_5, dist: delta, value: 0.16, transform: identity, init: 0.16}
+  - { name: dTdP_4, dist: delta, value: 0.21, transform: identity, init: 0.21}
+  - { name: dTdP_3, dist: delta, value: 0.18, transform: identity, init: 0.18}
+  - { name: dTdP_2, dist: delta, value: 0.15, transform: identity, init: 0.15}
+  - { name: dTdP_1, dist: delta, value: 0.20, transform: identity, init: 0.20}
 
   # Gas abundances (log10 VMR)
   - { name: log_10_f_H2O, dist: delta, value: -3.0, transform: identity, init: -3.0 }
@@ -82,6 +91,6 @@ params:
   - { name: log_10_f_K,   dist: delta, value: -6.0, transform: identity, init: -6.0 }
 
 runtime:
-  platform: cpu
+  platform: gpu
   cuda_visible_devices: 0
   threads: 1

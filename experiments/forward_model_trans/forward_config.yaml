@@ -30,22 +30,22 @@ physics:
 
 opac:
 
-  wl_master: ../../opac_data/ck/wl_ck_R250.txt
+  wl_master: /home/wbalmer/data/Exo_Skryer_data/CK_R250/wl_ck_R250.txt
   full_grid: True
   ck: True
   ck_mix: TRANS
 
   line:
-    - {species: H2O, path: ../../opac_data/ck/H2O_ck_R250.zarr.zip}
-    - {species: CO2, path: ../../opac_data/ck/CO2_ck_R250.zarr.zip}
-    - {species: CO, path: ../../opac_data/ck/CO_ck_R250.zarr.zip}
-    - {species: CH4, path: ../../opac_data/ck/CH4_ck_R250.zarr.zip}
+    - {species: H2O, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/H2O_ck_R250.zarr.zip}
+    - {species: CO2, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/CO2_ck_R250.zarr.zip}
+    - {species: CO, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/CO_ck_R250.zarr.zip}
+    - {species: CH4, path: /home/wbalmer/data/Exo_Skryer_data/CK_R250/CH4_ck_R250.zarr.zip}
   ray:
     - {species: H2}
     - {species: He}
   cia:
-    - {species: H2-H2, path: ../../opac_data/cia/H2-H2_2011.zarr.zip}
-    - {species: H2-He, path: ../../opac_data/cia/H2-He_2011.zarr.zip}
+    - {species: H2-H2, path: /home/wbalmer/data/Exo_Skryer_data/CIA/H2-H2_2011.zarr.zip}
+    - {species: H2-He, path: /home/wbalmer/data/Exo_Skryer_data/CIA/H2-He_2011.zarr.zip}
   special: None
   cloud: None
 
@@ -86,6 +86,6 @@ params:
   - { name: cld_sigma,         dist: delta, value: 1.0,  transform: identity, init: 1.0 }
 
 runtime:
-  platform: cpu
+  platform: gpu
   cuda_visible_devices: 0
   threads: 1
